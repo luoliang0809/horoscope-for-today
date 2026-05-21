@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>趣味日常运势抽签</title>
+    <meta
+      name="description"
+      content="一个极简、极速、无后端的纯前端趣味抽签 H5。"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="paper-glow paper-glow-a"></div>
+      <div class="paper-glow paper-glow-b"></div>
+
+      <header class="topbar">
+        <button class="icon-btn" id="audioToggle" type="button" aria-label="音效开关">
+          <span class="icon-badge">♪</span>
+          <span id="audioLabel">静音</span>
+        </button>
+        <button class="icon-btn" id="settingsBtn" type="button" aria-label="设置">
+          <span class="icon-badge">⚙</span>
+          <span>规则</span>
+        </button>
+      </header>
+
+      <main class="screen-layer">
+        <section class="screen screen-home active" data-screen="home">
+          <div class="hero-card">
+            <p class="hero-kicker">趣味抽签 H5</p>
+            <h1 class="hero-title">今日运势</h1>
+            <p class="hero-subtitle">抽一支签，看看今天的你会不会一路开挂</p>
+
+            <div class="fortune-stage">
+              <div class="spark spark-a"></div>
+              <div class="spark spark-b"></div>
+              <div class="spark spark-c"></div>
+              <div class="fortune-stick stick-a">财</div>
+              <div class="fortune-stick stick-b">运</div>
+              <div class="fortune-stick stick-c">签</div>
+              <div class="fortune-stick stick-d">吉</div>
+              <div class="fortune-tube">
+                <div class="tube-label">签</div>
+              </div>
+            </div>
+
+            <button class="cta-button" id="drawButton" type="button">一键抽签</button>
+            <p class="draw-tip">
+              今日剩余次数：
+              <span id="remainingCount">1 次</span>
+            </p>
+          </div>
+
+          <section class="theme-panel">
+            <div class="panel-head">
+              <h2>选择主题</h2>
+              <span id="themeCount">0 个主题</span>
+            </div>
+            <div class="theme-grid" id="themeGrid"></div>
+          </section>
+        </section>
+
+        <section class="screen screen-animation" data-screen="animation">
+          <div class="animation-card">
+            <p class="animation-kicker">摇一摇</p>
+            <h2>好运马上到！</h2>
+            <div class="draw-machine" id="drawMachine">
+              <div class="float-tag float-tag-a">转运 +1</div>
+              <div class="float-tag float-tag-b">好事临门</div>
+              <div class="draw-stick-out" id="drawStickOut">
+                <span id="drawLevelPreview">上上签</span>
+              </div>
+              <div class="draw-tube">
+                <div class="tube-label">签</div>
+              </div>
+            </div>
+            <div class="loading-line">
+              <div class="loading-fill" id="loadingFill"></div>
+            </div>
+            <p class="loading-text">正在抽取中...</p>
+          </div>
+        </section>
+
+        <section class="screen screen-result" data-screen="result">
+          <div class="result-banner">
+            <p class="result-banner-label">今日签运</p>
+            <h2 id="resultLevel">上上签</h2>
+            <p id="resultLevelTitle">超级好运</p>
+          </div>
+
+          <article class="result-card">
+            <div class="result-poem" id="resultPoem"></div>
+            <div class="dimension-grid" id="dimensionGrid"></div>
+            <div class="fortune-jiyu">
+              <span>吉语：</span>
+              <p id="resultJiyu"></p>
+            </div>
+            <div class="tag-row" id="tagRow"></div>
+          </article>
+
+          <div class="result-actions">
+            <button class="secondary-button" id="redrawButton" type="button">再抽一次</button>
+            <button class="primary-button" id="saveButton" type="button">保存卡片</button>
+          </div>
+        </section>
+
+        <section class="screen screen-locked" data-screen="locked">
+          <div class="locked-card">
+            <p class="locked-kicker">今日已窥得天机</p>
+            <h2>明日请早哟</h2>
+            <p class="locked-copy">
+              每日仅限一签，保留一点点神秘感。你也可以直接查看今天抽到的结果。
+            </p>
+            <div class="countdown-box">
+              <p>距离明日再抽还有</p>
+              <strong id="countdownText">00:00:00</strong>
+            </div>
+            <div class="locked-actions">
+              <button class="primary-button" id="viewTodayButton" type="button">查看今日运势</button>
+              <button class="ghost-button" id="backHomeButton" type="button">返回首页</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <section class="modal hidden" id="settingsModal" aria-hidden="true">
+        <div class="modal-backdrop" data-close-modal="true"></div>
+        <div class="modal-panel">
+          <div class="modal-head">
+            <h3>设置与规则</h3>
+            <button class="close-btn" id="closeSettingsBtn" type="button" aria-label="关闭">×</button>
+          </div>
+
+          <div class="setting-item">
+            <div>
+              <strong>静音音乐</strong>
+              <p>默认关闭，开启后可播放抽签音效</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="musicSwitch" />
+              <span></span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <div>
+              <strong>震动反馈</strong>
+              <p>支持的移动设备会轻微震动</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="vibrateSwitch" checked />
+              <span></span>
+            </label>
+          </div>
+
+          <div class="setting-item setting-item-column">
+            <div>
+              <strong>音量调节</strong>
+              <p>仅对页面内音效生效</p>
+            </div>
+            <input id="volumeRange" type="range" min="0" max="100" value="70" />
+          </div>
+
+          <div class="rules-box">
+            <h4>抽签规则</h4>
+            <ul>
+              <li>每日仅可抽签 3 次</li>
+              <li>签文结果仅供娱乐参考</li>
+              <li>保持好心情，好运更容易靠近</li>
+            </ul>
+          </div>
+
+          <div class="about-box">
+            <p>人文地理数字馆 · 特制</p>
+            <p>版本号：2.0.0</p>
+          </div>
+
+          <button class="debug-button" id="resetLockButton" type="button">调试后门：重置今日抽签记录</button>
+        </div>
+      </section>
+
+      <section class="share-sheet hidden" id="shareSheet">
+        <div class="modal-backdrop" id="shareBackdrop"></div>
+        <div class="share-panel">
+          <div class="share-head">
+            <h3>长按保存卡片</h3>
+            <button class="close-btn" id="closeShareBtn" type="button" aria-label="关闭">×</button>
+          </div>
+          <img id="shareCardImage" alt="今日运势分享卡片" />
+          <p class="share-tip">卡片已生成，可直接长按图片保存到相册</p>
+        </div>
+      </section>
+    </div>
+
+    <script src="./js/main.js" type="module"></script>
+  </body>
+</html>
